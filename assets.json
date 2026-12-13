@@ -1,0 +1,12 @@
+[
+  {
+    "id": "sakura-clean-bloom",
+    "name": "Sakura — Clean Bloom",
+    "category": "Botanical",
+    "version": "V06",
+    "description": "Twisted cherry tree with a wide layered canopy of individually modeled 3D blossoms. No foliage billboards.",
+    "triangles": 146462,
+    "file": "models/Sakura_V06_Clean_Blossoms.glb",
+    "license": "Reuse license pending creator approval."
+  }
+]
