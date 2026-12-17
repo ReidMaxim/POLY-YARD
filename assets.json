@@ -142,5 +142,17 @@
     "file": "models/WINSlop_Laptop_V2.glb",
     "poster": "models/WINSlop_Laptop_V2.jpg",
     "license": "Reuse license pending creator approval."
+  },
+  {
+    "id": "red-bucket-v01",
+    "name": "Red Utility Bucket",
+    "category": "Environment",
+    "version": "V01",
+    "description": "Rounded square red plastic utility bucket with tapered walls, reinforced rim, hollow interior, molded floor ridges and opposing handle mounts. Reconstructed from a photo; dimensions estimated.",
+    "triangles": 13624,
+    "materials": 1,
+    "file": "models/POLYYARD_Red_Bucket_V01.glb",
+    "poster": "models/POLYYARD_Red_Bucket_V01.jpg",
+    "license": "Reuse license pending creator approval."
   }
 ]
