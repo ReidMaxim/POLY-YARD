@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.13.5'
+          python-version: '3.13'
       - run: pip install numpy==2.3.5 scipy==1.17.0 trimesh==4.11.1 vtk==9.6.2 networkx==3.6.1 pillow
       - name: Rebuild and verify approved model
         run: |
