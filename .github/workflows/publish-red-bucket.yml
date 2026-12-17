@@ -15,6 +15,7 @@ jobs:
         with:
           python-version: '3.13'
       - run: pip install numpy==2.3.5 scipy==1.17.0 trimesh==4.11.1 vtk==9.6.2 networkx==3.6.1 pillow
+      - run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libegl1 libglx-mesa0
       - name: Rebuild and verify approved model
         run: |
           cat > models/.build_red_bucket.py <<'PY'
@@ -76,7 +77,7 @@ jobs:
           w=vtk.vtkRenderWindow();w.SetOffScreenRendering(1);w.AddRenderer(ren);w.SetSize(760,760);cam=ren.GetActiveCamera();cam.ParallelProjectionOn();cam.SetParallelScale(.205);cam.SetPosition(.55,.53,.55);cam.SetFocalPoint(0,.103,0);cam.SetViewUp(0,1,0);ren.ResetCameraClippingRange();w.Render();f=vtk.vtkWindowToImageFilter();f.SetInput(w);f.Update()
           Image.fromarray(vtk_to_numpy(f.GetOutput().GetPointData().GetScalars()).reshape(760,760,3)[::-1].copy()).save(D/'POLYYARD_Red_Bucket_V01.jpg',quality=95)
           PY
-          python models/.render_red_bucket.py
+          xvfb-run -a python models/.render_red_bucket.py
           rm models/.build_red_bucket.py models/.render_red_bucket.py
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
