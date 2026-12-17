@@ -1,0 +1,85 @@
+name: Publish approved red bucket
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-red-bucket.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0 trimesh==4.11.1 vtk==9.6.2 pillow
+      - name: Rebuild and verify approved model
+        run: |
+          cat > models/.build_red_bucket.py <<'PY'
+          import numpy as np, trimesh
+          from pathlib import Path
+          from trimesh.visual.material import PBRMaterial
+          from trimesh.visual.texture import TextureVisuals
+          D=Path(__file__).parent
+          profile=[(.085,.023,0),(.091,.026,0),(.097,.029,.001),(.102,.032,.004),(.105,.034,.009),(.106,.034,.015),(.107,.034,.024),(.109,.034,.040),(.114,.035,.075),(.119,.036,.110),(.125,.038,.150),(.130,.039,.181),(.132,.039,.194),(.133,.039,.198),(.137,.041,.1985),(.139,.041,.200),(.140,.042,.203),(.1395,.042,.206),(.1375,.041,.207),(.132,.039,.207),(.129,.038,.206),(.1275,.038,.204),(.127,.038,.201),(.126,.038,.194),(.124,.037,.181),(.119,.036,.150),(.113,.034,.110),(.108,.033,.075),(.103,.032,.040),(.101,.032,.026),(.099,.032,.020),(.096,.032,.015),(.092,.031,.011),(.088,.029,.009),(.084,.027,.009),(.081,.026,.010),(.078,.025,.012),(.075,.024,.0125),(.072,.023,.011),(.069,.022,.009),(.065,.021,.008),(.061,.020,.008),(.058,.019,.009),(.055,.018,.011),(.052,.017,.0115),(.049,.016,.010),(.046,.015,.008),(.042,.014,.0075),(.036,.012,.0075),(.025,.008,.0075),(.012,.004,.0075)]
+          def ring(a,r,y):
+           pts=[]
+           for i in range(4):
+            t=i*np.pi/2; c=np.array([np.cos(t+np.pi/4),np.sin(t+np.pi/4)])*np.sqrt(2)*(a-r)
+            ang=np.linspace(t,t+np.pi/2,17)
+            arc=c+np.column_stack((np.cos(ang),np.sin(ang)))*r
+            pts.extend(arc)
+            tn=t+np.pi/2; cn=np.array([np.cos(tn+np.pi/4),np.sin(tn+np.pi/4)])*np.sqrt(2)*(a-r)
+            end=cn+r*np.array([np.cos(tn),np.sin(tn)])
+            pts.extend([arc[-1]*(1-u)+end*u for u in np.linspace(0,1,10)[1:-1]])
+           p=np.array(pts); return np.column_stack((p[:,0],np.full(len(p),y),p[:,1]))
+          vs=np.vstack([ring(*p) for p in profile]); N=len(ring(*profile[0]));fs=[]
+          for i in range(len(profile)-1):
+           for j in range(N):
+            k=(j+1)%N;a=i*N+j;b=i*N+k;c=(i+1)*N+k;d=(i+1)*N+j;fs.extend([(a,b,c),(a,c,d)])
+          for i,y in [(0,0),(len(profile)-1,.0075)]:
+           q=len(vs);vs=np.vstack([vs,[0,y,0]])
+           for j in range(N):fs.append((q,i*N+j,i*N+(j+1)%N))
+          body=trimesh.Trimesh(vs,fs,process=True);body.fix_normals()
+          mat=PBRMaterial(name='Injection molded red polypropylene',baseColorFactor=[.82,.019,.028,1.],metallicFactor=0,roughnessFactor=.34)
+          scene=trimesh.Scene()
+          def add(m,name):
+           m.visual=TextureVisuals(material=mat);scene.add_geometry(m,geom_name=name,node_name=name)
+          add(body,'Bucket_shell_integrated_rim_and_floor_ribs')
+          def rounded_box(ext,center,r=.0009):
+           e=np.array(ext)/2-r; corners=np.array([[x,y,z] for x in [-1,1] for y in [-1,1] for z in [-1,1]])*e
+           sphere=trimesh.creation.icosphere(subdivisions=2,radius=r).vertices
+           m=trimesh.convex.convex_hull((corners[:,None,:]+sphere[None,:,:]).reshape(-1,3));m.apply_translation(center);return m
+          for s in [-1,1]:
+           parts=[rounded_box([.0035,.023,.039],[s*.141,.178,0]),rounded_box([.014,.020,.0035],[s*.134,.178,-.0175]),rounded_box([.014,.020,.0035],[s*.134,.178,.0175]),rounded_box([.014,.0035,.036],[s*.134,.168,0])]
+           for j,p in enumerate(parts):add(p,f'Mount_{s}_{j}')
+          path=D/'POLYYARD_Red_Bucket_V01.glb';scene.export(path)
+          check=trimesh.load(path,force='scene')
+          assert body.is_watertight and body.volume>0 and all(m.is_watertight for m in check.geometry.values())
+          assert sum(len(m.faces) for m in check.geometry.values())==13624
+          PY
+          python models/.build_red_bucket.py
+          echo '197682932143f27c640e960d93d62996b72ae66960fdc02380b68e77e86f628c  models/POLYYARD_Red_Bucket_V01.glb' | sha256sum -c -
+          cat > models/.render_red_bucket.py <<'PY'
+          import vtk, trimesh, numpy as np
+          from vtk.util.numpy_support import numpy_to_vtk,numpy_to_vtkIdTypeArray,vtk_to_numpy
+          from PIL import Image
+          from pathlib import Path
+          D=Path(__file__).parent;s=trimesh.load(D/'POLYYARD_Red_Bucket_V01.glb',force='scene')
+          ren=vtk.vtkRenderer();ren.SetBackground(.88,.89,.90)
+          for m in s.geometry.values():
+           p=vtk.vtkPoints();p.SetData(numpy_to_vtk(m.vertices,deep=True));c=vtk.vtkCellArray();a=np.column_stack((np.full(len(m.faces),3),m.faces)).astype(np.int64);c.SetCells(len(a),numpy_to_vtkIdTypeArray(a.ravel(),deep=True));d=vtk.vtkPolyData();d.SetPoints(p);d.SetPolys(c);n=vtk.vtkPolyDataNormals();n.SetInputData(d);n.SplittingOff();n.ConsistencyOn();n.Update();mp=vtk.vtkPolyDataMapper();mp.SetInputConnection(n.GetOutputPort());ac=vtk.vtkActor();ac.SetMapper(mp);pr=ac.GetProperty();pr.SetColor(.88,.025,.035);pr.SetAmbient(.22);pr.SetDiffuse(.78);pr.SetSpecular(.30);pr.SetSpecularPower(45);ren.AddActor(ac)
+          for pos,intensity in [((-.5,.8,.6),.85),((.6,.5,-.3),.45),((.5,.2,.5),.25)]:
+           l=vtk.vtkLight();l.SetPosition(*pos);l.SetFocalPoint(0,.1,0);l.SetIntensity(intensity);ren.AddLight(l)
+          w=vtk.vtkRenderWindow();w.SetOffScreenRendering(1);w.AddRenderer(ren);w.SetSize(760,760);cam=ren.GetActiveCamera();cam.ParallelProjectionOn();cam.SetParallelScale(.205);cam.SetPosition(.55,.53,.55);cam.SetFocalPoint(0,.103,0);cam.SetViewUp(0,1,0);ren.ResetCameraClippingRange();w.Render();f=vtk.vtkWindowToImageFilter();f.SetInput(w);f.Update()
+          Image.fromarray(vtk_to_numpy(f.GetOutput().GetPointData().GetScalars()).reshape(760,760,3)[::-1].copy()).save(D/'POLYYARD_Red_Bucket_V01.jpg',quality=95)
+          PY
+          python models/.render_red_bucket.py
+          rm models/.build_red_bucket.py models/.render_red_bucket.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add models/POLYYARD_Red_Bucket_V01.glb models/POLYYARD_Red_Bucket_V01.jpg
+          git diff --cached --quiet || git commit -m 'Add approved Red Bucket V01 model and render'
+          git push
