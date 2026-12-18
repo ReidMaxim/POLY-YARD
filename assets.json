@@ -154,5 +154,65 @@
     "file": "models/POLYYARD_Red_Bucket_V01.glb",
     "poster": "models/POLYYARD_Red_Bucket_V01.jpg",
     "license": "Reuse license pending creator approval."
+  },
+  {
+    "id": "pirate-treasure-chest",
+    "name": "Pirate Treasure Chest",
+    "category": "Pirate",
+    "version": "V1",
+    "description": "Detailed wooden treasure chest with brass hardware, a hollow interior, and a separate hinged lid.",
+    "triangles": 5068,
+    "materials": 1,
+    "file": "models/Pirate_Chest_Refined.glb",
+    "poster": "models/Pirate_Chest_Refined.jpg",
+    "license": "Reuse license pending creator approval."
+  },
+  {
+    "id": "pirate-chest-lite",
+    "name": "Pirate Chest — Lite",
+    "category": "Pirate",
+    "version": "V1",
+    "description": "Low-poly wooden chest for background scenery and repeated props.",
+    "triangles": 268,
+    "materials": 1,
+    "file": "models/Pirate_Chest_Lite_Refined.glb",
+    "poster": "models/Pirate_Chest_Lite_Refined.jpg",
+    "license": "Reuse license pending creator approval."
+  },
+  {
+    "id": "pirate-flintlock-v2",
+    "name": "Pirate Flintlock",
+    "category": "Pirate",
+    "version": "V2",
+    "description": "Stylized nonfunctional flintlock prop with walnut stock, metal details and a clean circular muzzle face.",
+    "triangles": 4769,
+    "materials": 1,
+    "file": "models/Pirate_Flintlock_Refined_V2.glb",
+    "poster": "models/Pirate_Flintlock_Refined_V2.jpg",
+    "license": "Reuse license pending creator approval."
+  },
+  {
+    "id": "pirate-skull-bottle",
+    "name": "Pirate Skull Bottle",
+    "category": "Pirate",
+    "version": "V1",
+    "description": "Dark green glass-style bottle with a skull relief and cork stopper.",
+    "triangles": 2656,
+    "materials": 1,
+    "file": "models/Pirate_Skull_Bottle_Refined.glb",
+    "poster": "models/Pirate_Skull_Bottle_Refined.jpg",
+    "license": "Reuse license pending creator approval."
+  },
+  {
+    "id": "pirate-treasure-map",
+    "name": "Pirate Treasure Map",
+    "category": "Pirate",
+    "version": "V1",
+    "description": "Aged rolled parchment with original island cartography and a treasure trail.",
+    "triangles": 1756,
+    "materials": 1,
+    "file": "models/Pirate_Treasure_Map_Refined.glb",
+    "poster": "models/Pirate_Treasure_Map_Refined.jpg",
+    "license": "Reuse license pending creator approval."
   }
 ]
