@@ -214,5 +214,53 @@
     "file": "models/Pirate_Treasure_Map_Refined.glb",
     "poster": "models/Pirate_Treasure_Map_Refined.jpg",
     "license": "Reuse license pending creator approval."
+  },
+  {
+    "id": "modern-m4a1-v1",
+    "name": "M4A1 — Stylized Carbine",
+    "category": "Modern",
+    "version": "V1",
+    "description": "Nonfunctional graphite game prop with a refined silhouette and embedded texture.",
+    "triangles": 4004,
+    "materials": 1,
+    "file": "models/M4A1_Stylized_Refined.glb",
+    "poster": "models/M4A1_Stylized_Refined.jpg",
+    "license": "Reuse license pending creator approval."
+  },
+  {
+    "id": "modern-g19-v1",
+    "name": "G19 — Compact Handgun",
+    "category": "Modern",
+    "version": "V1",
+    "description": "Nonfunctional graphite game prop with a clean beveled silhouette and stippled grip.",
+    "triangles": 2644,
+    "materials": 1,
+    "file": "models/G19_Stylized_Refined.glb",
+    "poster": "models/G19_Stylized_Refined.jpg",
+    "license": "Reuse license pending creator approval."
+  },
+  {
+    "id": "modern-mp4-v1",
+    "name": "MP4 — Vintage Prop",
+    "category": "Modern",
+    "version": "V1",
+    "description": "Nonfunctional vintage-themed game prop with a two-tone exterior and rounded stock loop.",
+    "triangles": 3312,
+    "materials": 1,
+    "file": "models/MP4_Vintage_Stylized_Refined.glb",
+    "poster": "models/MP4_Vintage_Stylized_Refined.jpg",
+    "license": "Reuse license pending creator approval."
+  },
+  {
+    "id": "modern-shock-device-v1",
+    "name": "Yellow Shock Device",
+    "category": "Modern",
+    "version": "V1",
+    "description": "Nonfunctional yellow-and-graphite game prop with a sculpted housing and grip.",
+    "triangles": 3344,
+    "materials": 1,
+    "file": "models/Yellow_Shock_Device_Refined.glb",
+    "poster": "models/Yellow_Shock_Device_Refined.jpg",
+    "license": "Reuse license pending creator approval."
   }
 ]
